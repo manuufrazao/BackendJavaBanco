@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>Banquinho Manu | Gestão</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/overview" aria-label="Banquinho Manu, visão geral">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Banquinho Manu</span>
+    </a>
+    <nav class="navigation" aria-label="Navegação principal">
+      <a class="nav-link" href="#/overview" data-nav="overview">Visão geral</a>
+      <a class="nav-link" href="#/users" data-nav="users">Usuários</a>
+      <a class="nav-link" href="#/accounts" data-nav="accounts">Contas correntes</a>
+      <a class="nav-link" href="#/balances" data-nav="balances">Saldos</a>
+    </nav>
+    <span class="demo-badge"><i></i> Demonstração local</span>
+  </header>
+
+  <main class="main-content">
+    <section class="page-view" data-page="overview">
+      <div class="hero">
+        <p class="eyebrow">PAINEL BANCÁRIO · DEMONSTRAÇÃO</p>
+        <h1>Sua gestão bancária.<br><span>Em um só lugar.</span></h1>
+        <p>Acompanhe usuários, contas correntes e saldos em um só lugar.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" type="button" data-open-account>＋ Nova conta</button>
+          <a class="button button-dark" href="#/accounts">Explorar contas →</a>
+        </div>
+      </div>
+
+      <div class="page-content">
+        <section class="section-block">
+          <div class="section-heading">
+            <div><p class="eyebrow">RESUMO</p><h2>Visão geral financeira</h2></div>
+            <span class="date-label" id="today-label"></span>
+          </div>
+          <div class="summary-grid">
+            <article class="summary-card">
+              <span class="summary-label">USUÁRIOS CADASTRADOS</span>
+              <strong class="summary-value" id="user-count">0</strong>
+              <a href="#/users">Ver usuários →</a>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">CONTAS CORRENTES</span>
+              <strong class="summary-value" id="account-count">0</strong>
+              <a href="#/accounts">Ver contas →</a>
+            </article>
+            <article class="summary-card summary-card-wide">
+              <span class="summary-label">SALDO CONSOLIDADO</span>
+              <strong class="summary-value" id="total-balance">R$ 0,00</strong>
+              <span class="summary-caption">Soma dos saldos de demonstração</span>
+            </article>
+          </div>
+        </section>
+        <section class="section-block">
+          <div class="section-heading"><div><p class="eyebrow">ACESSO RÁPIDO</p><h2>Contas recentes</h2></div></div>
+          <div class="table-card">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>TITULAR</th><th>CONTA</th><th>CPF</th><th>SALDO</th><th>AÇÕES</th></tr></thead>
+                <tbody id="overview-rows"></tbody>
+              </table>
+            </div>
+            <p class="empty-state" id="overview-empty" hidden>Nenhuma conta cadastrada. Crie uma conta para começar.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="page-view page-content" data-page="users" hidden>
+      <div class="page-title-row">
+        <div><p class="eyebrow">GESTÃO BANCÁRIA</p><h1>Usuários</h1><p>Consulte os titulares cadastrados no sistema.</p></div>
+        <button class="button button-primary" type="button" data-open-account>＋ Novo usuário</button>
+      </div>
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div><strong>Titulares cadastrados</strong><span id="users-count-label">0 titulares</span></div>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="users-search" type="search" placeholder="Buscar titular..." aria-label="Buscar titular"></label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>TITULAR</th><th>E-MAIL</th><th>CPF</th><th>CONTAS</th><th>AÇÃO</th></tr></thead>
+            <tbody id="user-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="users-empty" hidden>Nenhum titular encontrado.</p>
+      </div>
+    </section>
+
+    <section class="page-view page-content" data-page="accounts" hidden>
+      <div class="page-title-row">
+        <div><p class="eyebrow">GESTÃO BANCÁRIA</p><h1>Contas correntes</h1><p>Visualize e organize as contas dos titulares.</p></div>
+        <button class="button button-primary" type="button" data-open-account>＋ Nova conta</button>
+      </div>
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div><strong>Todas as contas</strong><span id="accounts-count-label">0 contas encontradas</span></div>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="accounts-search" type="search" placeholder="Buscar conta..." aria-label="Buscar conta"></label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>TITULAR</th><th>CONTA</th><th>CPF</th><th>E-MAIL</th><th>SALDO</th><th>AÇÕES</th></tr></thead>
+            <tbody id="account-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="accounts-empty" hidden>Nenhuma conta encontrada.</p>
+      </div>
+    </section>
+
+    <section class="page-view page-content" data-page="balances" hidden>
+      <div class="page-title-row">
+        <div><p class="eyebrow">GESTÃO BANCÁRIA</p><h1>Saldos</h1><p>Consulte saldos e registre operações de demonstração.</p></div>
+      </div>
+      <section class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">VISÃO FINANCEIRA</p><h2>Saldo consolidado</h2></div></div>
+        <article class="summary-card balance-summary">
+          <span class="summary-label">SALDO TOTAL EM CONTAS</span>
+          <strong class="summary-value" id="balances-total">R$ 0,00</strong>
+          <span class="summary-caption">Valor calculado a partir das contas cadastradas</span>
+        </article>
+      </section>
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div><strong>Saldo por conta</strong><span id="balances-count-label">0 contas encontradas</span></div>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="balances-search" type="search" placeholder="Buscar conta..." aria-label="Buscar conta"></label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>TITULAR</th><th>CONTA</th><th>SALDO</th><th>OPERAÇÕES</th></tr></thead>
+            <tbody id="balance-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="balances-empty" hidden>Nenhuma conta encontrada.</p>
+      </div>
+    </section>
+
+    <footer class="page-footer">Banquinho Manu · Protótipo educacional · Não use para dinheiro real</footer>
+  </main>
+
+  <dialog class="modal" id="account-dialog">
+    <div class="modal-heading">
+      <div><p class="eyebrow">NOVO CADASTRO</p><h2>Abrir conta</h2><p>O titular e sua conta serão criados juntos.</p></div>
+      <button class="icon-button" type="button" data-close-dialog aria-label="Fechar">×</button>
+    </div>
+    <form id="account-form">
+      <div class="form-grid">
+        <label class="field field-wide">Nome completo<input name="name" autocomplete="name" required maxlength="100" placeholder="Ex.: Ana Souza"></label>
+        <label class="field">CPF<input name="cpf" inputmode="numeric" required maxlength="20" placeholder="000.000.000-00"></label>
+        <label class="field">Número da conta<input name="number" inputmode="numeric" type="number" min="1" step="1" required placeholder="Ex.: 102030"></label>
+        <label class="field">Telefone<input name="phone" autocomplete="tel" required maxlength="30" placeholder="(11) 99999-9999"></label>
+        <label class="field">Idade<input name="age" inputmode="numeric" type="number" min="1" max="120" step="1" required placeholder="Ex.: 28"></label>
+        <label class="field field-wide">E-mail<input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="ana@email.com"></label>
+      </div>
+      <div class="modal-actions"><button class="button button-dark" type="button" data-close-dialog>Cancelar</button><button class="button button-primary" type="submit">Criar conta</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-small" id="transaction-dialog">
+    <div class="modal-heading">
+      <div><p class="eyebrow">OPERAÇÃO DE DEMONSTRAÇÃO</p><h2 id="transaction-title">Depositar</h2><p id="transaction-description"></p></div>
+      <button class="icon-button" type="button" data-close-dialog aria-label="Fechar">×</button>
+    </div>
+    <form id="transaction-form">
+      <label class="field">Valor<div class="currency-input"><span>R$</span><input id="transaction-amount" name="amount" type="number" min="0.01" step="0.01" required placeholder="0,00"></div></label>
+      <div class="modal-actions"><button class="button button-dark" type="button" data-close-dialog>Cancelar</button><button class="button button-primary" id="transaction-submit" type="submit">Confirmar</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-small" id="details-dialog">
+    <div class="modal-heading"><div><p class="eyebrow">DETALHES DA CONTA</p><h2 id="details-title">Conta</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Fechar">×</button></div>
+    <dl class="details-list" id="details-list"></dl>
+    <div class="modal-actions"><button class="button button-primary" type="button" data-close-dialog>Fechar</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

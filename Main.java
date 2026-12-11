@@ -2,31 +2,22 @@ package view;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import persistence.PostgresContaRepositorio;
+import persistence.FirestoreContaRepositorio;
 
 public class Main {
 
     public static void main(String[] args) {
         try {
-            String url = environmentOrDefault(
-                    "BANK_DB_URL", "jdbc:postgresql://localhost:5432/banco_digital");
-            String username = requiredEnvironment("BANK_DB_USER");
-            String password = requiredEnvironment("BANK_DB_PASSWORD");
-
-            PostgresContaRepositorio repository =
-                    new PostgresContaRepositorio(url, username, password);
+            String projectId = requiredEnvironment("FIREBASE_PROJECT_ID");
+            FirestoreContaRepositorio repository =
+                    new FirestoreContaRepositorio(projectId);
             repository.inicializar();
             new ServidorBanco(repository).iniciar();
         } catch (IOException | SQLException | IllegalStateException exception) {
-            System.err.println("Nao foi possivel iniciar o Banco Digital: "
+            System.err.println("Nao foi possivel iniciar o Banquinho Manu: "
                     + exception.getMessage());
-            throw new IllegalStateException("O Banco Digital nao iniciou.", exception);
+            throw new IllegalStateException("O Banquinho Manu nao iniciou.", exception);
         }
-    }
-
-    private static String environmentOrDefault(String name, String defaultValue) {
-        String value = System.getenv(name);
-        return value == null || value.trim().isEmpty() ? defaultValue : value.trim();
     }
 
     private static String requiredEnvironment(String name) {

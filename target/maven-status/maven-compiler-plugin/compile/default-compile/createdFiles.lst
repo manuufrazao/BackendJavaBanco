@@ -1,0 +1,13 @@
+persistence\ContaRepositorio.class
+view\TelaLogin.class
+service\AutenticacaoService.class
+model\Conta.class
+model\Banco.class
+model\Cliente.class
+view\ServidorBanco.class
+view\Main.class
+model\ContaCorrente.class
+service\ContaService.class
+persistence\FirestoreContaRepositorio.class
+view\ConsultarSaldo.class
+persistence\PostgresContaRepositorio.class

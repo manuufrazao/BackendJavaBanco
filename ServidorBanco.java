@@ -37,7 +37,7 @@ public class ServidorBanco {
         server.createContext("/", this::serveWebFile);
         server.start();
 
-        System.out.println("Banco Digital disponivel em " + BASE_URL);
+        System.out.println("Banquinho Manu disponivel em " + BASE_URL);
         abrirNavegador();
     }
 
@@ -190,6 +190,7 @@ public class ServidorBanco {
             sendText(exchange, 404, "Interface web nao encontrada na pasta web.", "text/plain; charset=utf-8");
             return;
         }
+        addSecurityHeaders(exchange);
         exchange.getResponseHeaders().set("Content-Type", contentType);
         exchange.getResponseHeaders().set("Cache-Control", "no-cache");
         exchange.sendResponseHeaders(200, content.length);
@@ -288,10 +289,24 @@ public class ServidorBanco {
     private void sendText(HttpExchange exchange, int status, String body, String contentType)
             throws IOException {
         byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
+        addSecurityHeaders(exchange);
         exchange.getResponseHeaders().set("Content-Type", contentType);
         exchange.getResponseHeaders().set("Cache-Control", "no-store");
         exchange.sendResponseHeaders(status, bytes.length);
         exchange.getResponseBody().write(bytes);
         exchange.close();
+    }
+
+    private void addSecurityHeaders(HttpExchange exchange) {
+        exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
+        exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
+        exchange.getResponseHeaders().set("Referrer-Policy", "no-referrer");
+        exchange.getResponseHeaders().set(
+                "Content-Security-Policy",
+                "default-src 'self'; script-src 'self'; style-src 'self'; "
+                        + "img-src 'self' data:; connect-src 'self'; object-src 'none'; "
+                        + "base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+        exchange.getResponseHeaders().set(
+                "Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     }
 }
